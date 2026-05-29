@@ -1,0 +1,32 @@
+---
+- name: Install Node Export on VMs
+  hosts: all
+  become: yes
+  tasks:
+  - name: download the package
+    ansible.builtin.script:
+      cmd:  ./down-uncomp-move-packages.sh
+  - name: Create a new user for exporter for security reasons
+    ansible.builtin.script: ./adduser.sh
+  - name: Create Systemd Service to work in background automatically
+    ansible.builtin.copy:
+      src: ./service-vms
+      dest: /etc/systemd/system/node_exporter.service
+  - name: Start the service with booting server
+    ansible.builtin.script: ./restart-services.sh
+- name: Install Node Export on local machine
+  hosts: localhost
+  become: yes
+  tasks:
+  - name: download the package
+    ansible.builtin.script:
+      cmd:  ./down-uncomp-move-packages.sh
+  - name: Create a new user for exporter for security reasons
+    ansible.builtin.script: ./adduser.sh
+  - name: Create Systemd Service to work in background automatically
+    ansible.builtin.copy:
+      src: ./service-ubuntu
+      dest: /etc/systemd/system/node_exporter.service
+  - name: Start the service with booting server
+    ansible.builtin.script: ./restart-services.sh
+
