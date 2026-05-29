@@ -1,0 +1,13 @@
+###################################################### node_exporter.service for ubuntu ########################################################
+[Unit]
+Description=Node Exporter
+After=network.target
+
+[Service]
+User=node_exporter
+Group=node_exporter
+Type=simple
+ExecStart=/usr/local/bin/node_exporter --web.listen-address=:9101
+
+[Install]
+WantedBy=multi-user.target
