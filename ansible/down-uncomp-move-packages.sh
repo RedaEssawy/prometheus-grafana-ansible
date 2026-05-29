@@ -20,7 +20,8 @@ else
        tar -xvf node_exporter-1.6.1.linux-amd64.tar.gz
        echo "The file uncompressed successfully"
        # Move the file to /usr/local/bin/ 
-       sudo mv node_exporter-1.6.1.linux-amd64/node_exporter /usr/local/bin/
+       # Use cp instead of mv for SELinux compatibility 
+       sudo cp node_exporter-1.6.1.linux-amd64/node_exporter /usr/local/bin/
        echo "The file moved to /usr/local/bin/ path successfully"
        # Change the user and group of node_exporter file 
        sudo chown node_exporter:node_exporter /usr/local/bin/node_exporter
